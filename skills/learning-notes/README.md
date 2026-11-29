@@ -1,10 +1,10 @@
 # learning-notes
 
-Builds story-first HTML learning pages on a topic that you want to learn, already know, or explored with Claude. A big topic becomes a series of pages of about 15 minutes each. It replaces flow-notes-html for new pages: a flow topic, such as a request from client to disk, is a journey page.
+Builds story-first HTML learning pages on a topic that you want to learn, already know, or explored with Claude. A big topic becomes a series of pages of about 15 minutes each. It replaces the flow-notes-html skill, which is removed: a flow topic, such as a request from client to disk, is a journey page. Get the old skill from the git history if you need to edit a page that it built.
 
 ## The problem
 
-Deep notes were hard to read. The flow-notes pages had the right depth, but:
+Deep notes were hard to read. The pages of the old flow-notes-html skill had the right depth, but:
 
 - They explained steps before the parts. The DNS draft never said which servers belong to DNS or who runs them.
 - Nothing stopped a rabbit hole. Learning the Postgres WAL for a Siphon contribution went down to how a query is processed, with no change to the goal.

@@ -2,7 +2,7 @@
 
 ## 0.1.0
 
-First version. It replaces flow-notes-html for new pages: a flow topic is now a journey page.
+First version. It replaces the flow-notes-html skill, which is removed: a flow topic is now a journey page.
 
 - Part 1, content: a compass (goal, done when, depth levels L0 to L4) with the change test; the cast and one real case first; the 6 core depth questions and the domain questions, limited by the level; a coverage map against 2 or 3 canonical sources; a word audit with reading guides and "Not the same thing" boxes; a 10-question expert test shown as "Director's notes"; parked rabbit holes with a "come back when" trigger.
 - Part 2, delivery: the 4 quadrants as stage devices; a cold-open mystery held to the finale, with a "Jump to the answer" link; a reframe and Know it, Feel it, Do it in the finale; 3 beat sets (journey, history, casting); playable diagrams; the "Still unclear" ladder; about 15 minutes for each page.
