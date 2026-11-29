@@ -1,0 +1,194 @@
+<title>Page Title In 2 To 4 Words</title>
+<!-- Page body for scripts/build.py. Copy it, fill it, delete the parts you do not need.
+     Order: playbill (header) → cold open → previously → acts → finale → whole journey → curtain call.
+     Every section id that the map (window.PAGE) names must exist. -->
+<div class="wrap">
+
+<!-- PLAYBILL: label, series nav, title, compass, knowledge map -->
+<header class="panel" style="gap:16px">
+  <div class="lbl">Learning note · TOPIC · page 1 of N · RELATION</div>
+  <!-- Series only. The current page is a <span>, the others are links. -->
+  <nav class="series" aria-label="Pages in this series"><a href="#">0 · The map</a><span>1 · This page</span></nav>
+  <h1>Page title</h1>
+  <p class="muted">One line: what travels or changes in this page. 1 cold open, 3 acts and a finale. About 15 minutes.</p>
+  <section class="compass" style="display:flex;flex-direction:column;gap:10px">
+    <div class="lbl">Compass · this page</div>
+    <dl>
+      <dt>Goal</dt><dd>Why Ashish learns this, in his words.</dd>
+      <dt>Done when</dt><dd>I can ... (2 or 3 things he can do, not "understand").</dd>
+      <dt>Depth needed</dt><dd><div class="row" style="gap:6px"><span class="chip">Part A: L2</span><span class="chip">Part B: L1</span></div></dd>
+      <dt>Levels</dt><dd class="muted" style="font-size:14px">L1: what it does and where it decides · L2: plus how it finds things, its structure and cost, and real numbers · L3: plus failure, scale and why · L4: plus code</dd>
+    </dl>
+  </section>
+  <section style="display:flex;flex-direction:column;gap:10px" aria-labelledby="map-h">
+    <div class="row" style="justify-content:space-between"><div class="lbl" id="map-h">Knowledge map</div><button id="reset" style="font-size:13px;padding:3px 10px">Reset progress</button></div>
+    <div class="map">
+      <div class="quad q-kk"><h4>Known knowns · you have these</h4><div class="chips" id="m-kk"></div></div>
+      <div class="quad q-ku"><h4>Known unknowns · your questions</h4><div class="chips" id="m-ku"></div></div>
+      <div class="quad q-uk"><h4>Unknown knowns · daily life, wrong beliefs</h4><div class="chips" id="m-uk"></div></div>
+      <div class="quad q-uu"><h4>Unknown unknowns · plot twists</h4><div class="chips" id="m-uu"></div></div>
+    </div>
+  </section>
+</header>
+
+<!-- COLD OPEN: a real person, real names, one odd fact. The question stays open until the finale. -->
+<section class="stage" id="cold">
+  <div class="lbl">Cold open · 1 min</div>
+  <h2>The mystery in 3 to 6 words</h2>
+  <p>Who, where, what they did. Use real product names.</p>
+  <div class="night">
+    <b>Step</b><span>What happened, with a number.</span>
+    <b>Step</b><span>The odd result: <b style="color:var(--spot);font-family:var(--f-mono)">342 ms</b>.</span>
+  </div>
+  <p class="bigq">The question that the finale answers?</p>
+  <p>Keep this question with you. The finale answers it.</p>
+  <p class="small">Revising? <a href="#fin">Jump to the answer</a>. Say which values are examples.</p>
+</section>
+
+<!-- PREVIOUSLY: pages 2+ of a series only. 2 or 3 sentences, only what this page needs. -->
+<section class="interval" id="prev">
+  <span class="lbl">Previously, on page 0</span>
+  <p>The facts from the last page that this page builds on.</p>
+</section>
+
+<!-- THE CAST: first page of a topic (or the map page of a series). Every part, does it belong, how many, who runs it. -->
+<article class="scene" id="cast">
+  <div class="acthead"><span class="when">The cast</span><h2>Who is in this story</h2></div>
+  <div class="tags"><span class="tag">2 min</span></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Part</th><th>Belongs to the system?</th><th>How many</th><th>Who runs it</th></tr></thead>
+    <tbody><tr><td>Name</td><td>Yes / no, and why</td><td>1 / thousands</td><td>Real company or product</td></tr></tbody>
+  </table></div>
+  <p class="cols">Columns: Part = ... Belongs = ... How many = ... Who runs it = ...</p>
+  <footer><button class="got" data-sec="cast" aria-pressed="false">I get it</button><a href="#map-h" class="muted" style="font-size:14px">Back to the map</a></footer>
+</article>
+
+<!-- ACT: one per beat set. Title = his question (known unknown). Answer first, then beats. -->
+<article class="scene" id="a1">
+  <div class="acthead"><span class="when">Act 1 · where in the story</span><h2>Act title</h2></div>
+  <div class="tags"><span class="tag t-ku">Your question: ...</span><span class="tag">Depth L2</span><span class="tag hard">Hard · 5 min</span></div>
+  <p class="answer">The answer of this act in 2 or 3 sentences, before any detail.</p>
+
+  <!-- Beats. History: b-demand / b-fix / b-real / b-crack. Journey: b-fix "What happens" / b-real "Numbers" / b-crack "What can go wrong".
+       Casting: b-demand "The job" / b-crack "HTTP alone" / b-fix "The hero" / b-real "Its limit". -->
+  <div class="beat b-fix"><span class="lbl">What happens</span><div>
+    <!-- Playable diagram: each <g data-w="n"> shows at step n. Each SVG has its own marker id. Define every word in it. -->
+    <div class="figwrap"><svg class="dg" id="sv-a1" viewBox="0 0 680 120" role="img" aria-label="Describe the picture in one sentence.">
+      <defs><marker id="m-a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+      <g data-w="0"><rect class="bx" x="10" y="30" width="180" height="60" rx="8"/><text class="tt" x="22" y="55">Step 1</text><text class="tx" x="22" y="75">key fact</text></g>
+      <g data-w="1"><path class="ln" d="M192 60L248 60" marker-end="url(#m-a1)"/><rect class="bx k-ac" x="250" y="30" width="180" height="60" rx="8"/><text class="tt" x="262" y="55">Step 2</text><text class="tx" x="262" y="75">key fact</text></g>
+    </svg></div>
+    <div class="playrow"><button id="play-a1" data-play="sv-a1" data-glow>Play it</button><span class="playmsg" id="play-a1-msg" aria-live="polite"></span></div>
+  </div></div>
+  <div class="beat b-real"><span class="lbl">Numbers</span><div><p>Real sizes and defaults, each with its unit and name. Label example values.</p></div></div>
+  <div class="beat b-crack"><span class="lbl">What can go wrong</span><div><p>The failure, and what the system does.</p></div></div>
+
+  <!-- Reading guide: under every code or protocol block. One row per line or field. -->
+  <pre><code>BEGIN 0/1A2B3C40</code></pre>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Line</th><th>What it says</th></tr></thead>
+    <tbody><tr><td><code>BEGIN</code></td><td>Plain meaning.</td></tr></tbody>
+  </table></div>
+  <p class="cols">Columns: Line = ... What it says = ...</p>
+
+  <!-- Not the same thing: when a sentence can clash with what he read before. -->
+  <div class="bridge"><b>Not the same thing: A and B.</b><p style="margin-top:6px">How they differ, in 2 sentences.</p></div>
+
+  <!-- You already know this: an analogy from daily life (unknown known). -->
+  <div class="bridge"><b>You already know this.</b><p style="margin-top:6px">The daily-life version of the idea.</p></div>
+
+  <!-- Rabbit-hole stop: where curiosity pulls past the compass. -->
+  <div class="stop"><span class="lbl">Rabbit-hole stop · depth cap L1</span>
+    <p>What he may want to chase. The change test: "Would it change one line of my merge request?" No. Parked at the end of the page.</p></div>
+
+  <!-- Plot twist (unknown unknown) with the "Still unclear" ladder for the hard part. -->
+  <div class="twist">
+    <div class="lbl">Plot twist · you didn't ask</div>
+    <h3>Twist title</h3>
+    <p>The blind spot, in 2 or 3 sentences.</p>
+    <div class="ladder" data-sec="a1">
+      <div class="lbl" style="color:var(--hl-ink)">Hard part · the question in his words?</div>
+      <p class="why">Why he needs this part.</p>
+      <div class="rungs"></div>
+      <div class="rung" data-name="Picture"><p>A small diagram.</p></div>
+      <div class="rung" data-name="Analogy" hidden><p>Daily-life version.</p></div>
+      <div class="rung" data-name="Worked example" hidden><ol><li>Step with real values.</li></ol></div>
+      <div class="rung" data-name="Exact text" hidden><p>The precise, textbook statement.</p></div>
+      <div><button class="next-rung">Still unclear: show it another way</button></div>
+    </div>
+  </div>
+
+  <!-- At most 3 terms per block. Add another block if needed. Plain meaning first, then the name, then an example. -->
+  <div class="terms"><span class="lbl">New terms</span>
+    <div><b>Term:</b> plain meaning. Example: ...</div>
+  </div>
+
+  <div class="quiz" data-q="a1">
+    <div class="lbl">Check</div>
+    <p>A decision question, not a recall question.</p>
+    <div class="opts"><button>Wrong option</button><button data-ok="1">Right option</button></div>
+    <p class="reveal" hidden>Why, in 1 or 2 sentences.</p>
+  </div>
+  <footer><button class="got" data-sec="a1" aria-pressed="false">I get it</button><a href="#map-h" class="muted" style="font-size:14px">Back to the map</a></footer>
+</article>
+
+<!-- FINALE: Guess first → playable picture → answer → reframe → know / feel / do → check. -->
+<article class="scene" id="fin">
+  <div class="acthead"><span class="when">Finale · back to the cold open</span><h2>Finale title</h2></div>
+  <div class="tags"><span class="tag">The answer to the cold open</span><span class="tag">3 min</span></div>
+  <div class="quiz predict" data-q="finp">
+    <div class="lbl" style="color:var(--uk)">Guess first</div>
+    <p>The question that exposes the wrong belief?</p>
+    <div class="opts"><button>The common wrong belief</button><button data-ok="1">The right idea</button></div>
+    <p class="reveal" hidden>Why.</p>
+  </div>
+  <p class="answer">The answer to the cold-open question.</p>
+  <p class="reframe">The new meaning: what the answer changes about how he sees the topic. One or two sentences.</p>
+  <div class="three">
+    <div class="k"><span class="lbl">Know it</span><p>The rule.</p></div>
+    <div class="f"><span class="lbl">Feel it</span><p>Who it hurts, and how it feels.</p></div>
+    <div class="d"><span class="lbl">Do it</span><p>What to do in his work.</p></div>
+  </div>
+  <footer><button class="got" data-sec="fin" aria-pressed="false">I get it</button><a href="#map-h" class="muted" style="font-size:14px">Back to the map</a></footer>
+</article>
+
+<!-- WHOLE JOURNEY: last page of a series, or a journey page. One playable snake picture, at most 12 steps, 4 per row. -->
+
+<!-- CURTAIN CALL -->
+<section class="panel" id="parked">
+  <div class="lbl">Curtain call · parked rabbit holes</div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Topic</th><th>Hops</th><th>Come back when</th></tr></thead>
+    <tbody><tr><td>Parked topic</td><td>2</td><td>The trigger that makes it useful</td></tr></tbody>
+  </table></div>
+  <p class="cols">Columns: Topic = the parked question. Hops = steps away from the goal. Come back when = the trigger that makes it useful.</p>
+</section>
+
+<section class="panel" id="rev">
+  <div class="lbl">Curtain call · revise in 2 minutes</div>
+  <p id="ladder-list" class="muted" style="font-size:15px"></p>
+  <!-- data-q r1, r2, r3 count toward the score. The reveal names the part to reread. -->
+  <div class="quiz" data-q="r1"><p>Question?</p><div class="opts"><button>Wrong</button><button data-ok="1">Right</button></div><p class="reveal" hidden>Act 1.</p></div>
+  <p id="score" style="font-weight:700"></p>
+</section>
+
+<section class="panel" id="director">
+  <div class="lbl">Director's notes · how the skill built this page</div>
+  <div class="tablewrap"><table class="coverage">
+    <thead><tr><th>Expert question</th><th>Level</th><th>Where</th></tr></thead>
+    <tbody><tr><td>Question a senior reviewer asks</td><td>L2</td><td>Act 1</td></tr></tbody>
+  </table></div>
+  <p class="cols">Columns: Expert question = what a senior reviewer would ask. Level = the compass level it needs. Where = the part that answers it.</p>
+</section>
+
+</div>
+<script>
+/* kk: known knowns (plain text chips). ch: [sectionId, 'ku' | 'uu', text], moves to known knowns on "I get it".
+   uk: [sectionId, text] for bridges and wrong beliefs. players: button id → one caption per step. */
+window.PAGE={
+  kk:['What he already knows'],
+  ch:[['a1','ku','His question'],['a1','uu','The plot twist'],['fin','ku','The cold-open mystery']],
+  uk:[['a1','The analogy (bridge)'],['fin','"The wrong belief" (wrong)']],
+  players:{'play-a1':['Step 1 caption.','Step 2 caption.']}
+};
+</script>

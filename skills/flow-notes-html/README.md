@@ -1,5 +1,7 @@
 # flow-notes-html
 
+> **Replaced by [learning-notes](../learning-notes) for new pages.** This skill stays only to revise the pages that it built before.
+
 Builds an interactive HTML study page that explains a technical flow end to end, with one example and many diagrams. It is for learning a system in depth and for revising it fast.
 
 ## The problem

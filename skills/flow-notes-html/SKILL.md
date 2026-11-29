@@ -1,6 +1,6 @@
 ---
 name: flow-notes-html
-description: Build or revise an interactive HTML study page that explains a technical flow end to end (for example, a query from client to disk to a CDC consumer). Use when Ashish asks for notes, an HTML doc or a revision page about how a system works. Make a PDF only when he asks for one.
+description: Revise an HTML study page that this skill built before (tabs, a flow stepper and a side tree). Use only when Ashish asks to change an existing flow-notes page. For new notes, including how a system works end to end, use learning-notes.
 ---
 
 # Flow notes HTML
@@ -21,7 +21,7 @@ Never open `style.css` or `engine.js`. The "Engine" section below tells you all 
 
 ## When to use
 
-- Ashish asks to "create notes", "make an HTML doc", "add this to the page" or "make a revision page" about a flow, a system or internals.
+- **New notes go to the learning-notes skill**, also for a flow end to end. It tells a flow as a journey page. This skill stays only to revise the pages that it built before. It is removed when those pages are rebuilt with learning-notes.
 - He asks to change a page that this skill made. Then revise it; do not rebuild it.
 - Do not make a PDF unless he asks for a PDF.
 

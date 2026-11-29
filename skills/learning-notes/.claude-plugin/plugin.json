@@ -1,0 +1,16 @@
+{
+  "name": "learning-notes",
+  "version": "0.1.0",
+  "description": "Build story-first HTML learning pages: the 4 knowledge quadrants, a depth compass with parked rabbit holes, a mystery held to the finale, playable diagrams and a \"Still unclear\" ladder.",
+  "author": {
+    "name": "ashishkkumar-dev"
+  },
+  "license": "MIT",
+  "keywords": [
+    "notes",
+    "html",
+    "learning",
+    "diagrams",
+    "ste100"
+  ]
+}

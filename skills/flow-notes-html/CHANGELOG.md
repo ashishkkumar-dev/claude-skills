@@ -1,5 +1,9 @@
 # Changelog: flow-notes-html
 
+## 0.2.0
+
+- Narrowed to revisions of existing pages. New notes, including flows, use learning-notes, which tells a flow as a journey page. This skill is removed when its old pages are rebuilt.
+
 ## 0.1.0
 
 First version.

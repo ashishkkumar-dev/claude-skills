@@ -1,7 +1,7 @@
 {
   "name": "flow-notes-html",
-  "version": "0.1.0",
-  "description": "Build or revise an interactive HTML study page that explains a technical flow end to end, with one example and many diagrams.",
+  "version": "0.2.0",
+  "description": "Revise an existing flow-notes page (tabs, a stepper and a side tree). New notes, including a flow end to end, use learning-notes.",
   "author": {
     "name": "ashishkkumar-dev"
   },

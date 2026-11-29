@@ -10,7 +10,8 @@ Agent Skills for Claude Code and claude.ai. Each skill does one job. Skills that
 |---|---|---|
 | [video-notes-creator](skills/video-notes-creator) | Turns a YouTube video into visual study notes (a web page) with the speaker's real slides, timestamps, and linked resources. Never downloads the video. | 2.0.0 |
 | [response-formats](skills/response-formats) | Gives each reply a fixed structure, selected from the intent of the current message and the context of the chat. | 0.1.0 |
-| [flow-notes-html](skills/flow-notes-html) | Builds an interactive HTML study page that explains a technical flow end to end, with one example and many diagrams. | 0.1.0 |
+| [learning-notes](skills/learning-notes) | Builds story-first HTML learning pages, or a series of them: the 4 knowledge quadrants, a depth compass that parks rabbit holes, a mystery held to the finale, and playable diagrams. | 0.1.0 |
+| [flow-notes-html](skills/flow-notes-html) | Revises the flow pages that it built before. New notes use learning-notes. | 0.2.0 |
 | [open-source-repo-explorer](skills/open-source-repo-explorer) | Helps you learn an open source repository and make a first contribution. Gives one HTML page with project health, an architecture map, a traced flow, live issue status and a contribution plan. | 0.2.0 |
 
 ## Install
