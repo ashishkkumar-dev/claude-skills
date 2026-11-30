@@ -28,6 +28,12 @@
       "source": "./skills/open-source-repo-explorer",
       "description": "Learn an open source repository and make a first contribution that maintainers accept. Gives one HTML page with project health, an architecture map, a traced flow, live issue status and a contribution plan.",
       "category": "development"
+    },
+    {
+      "name": "notes-repo",
+      "source": "./skills/notes-repo",
+      "description": "Keep study and analysis docs in one git repo: typed with hidden tags, filed by area, committed with a fixed message format, and archived only after you approve on a review page.",
+      "category": "productivity"
     }
   ]
 }

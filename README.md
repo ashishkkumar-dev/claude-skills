@@ -12,6 +12,7 @@ Agent Skills for Claude Code and claude.ai. Each skill does one job. Skills that
 | [response-formats](skills/response-formats) | Gives each reply a fixed structure, selected from the intent of the current message and the context of the chat. | 0.1.0 |
 | [learning-notes](skills/learning-notes) | Builds story-first HTML learning pages, or a series of them: the 4 knowledge quadrants, a depth compass that parks rabbit holes, a mystery held to the finale, and playable diagrams. | 0.1.0 |
 | [open-source-repo-explorer](skills/open-source-repo-explorer) | Helps you learn an open source repository and make a first contribution. Gives one HTML page with project health, an architecture map, a traced flow, live issue status and a contribution plan. | 0.2.0 |
+| [notes-repo](skills/notes-repo) | Keeps study and analysis docs in one git repo. Tags each doc with a type, files it by area, commits with a fixed message format, and archives only after you approve on a review page. | 0.1.0 |
 
 ## Install
 
