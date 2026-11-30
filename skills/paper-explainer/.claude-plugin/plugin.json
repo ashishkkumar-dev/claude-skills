@@ -1,0 +1,15 @@
+{
+  "name": "paper-explainer",
+  "version": "0.1.0",
+  "description": "Explain one research paper: the new idea, the method as a diagram, a minimal implementation, the evidence and where it fails. The answer is in chat, with Mermaid diagrams.",
+  "author": {
+    "name": "ashishkkumar-dev"
+  },
+  "license": "MIT",
+  "keywords": [
+    "papers",
+    "research",
+    "learning",
+    "ste100"
+  ]
+}
