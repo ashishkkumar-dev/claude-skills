@@ -1,6 +1,6 @@
 ---
 name: learning-notes
-description: Build a story-first HTML learning page, or a series of pages, on a topic Ashish wants to learn, already knows, or explored with Claude, including how a system works end to end. Sorts his knowledge into the 4 quadrants, limits depth with a compass and parks rabbit holes. Use when he asks for notes, a learning doc or a revision page. Make a PDF only when he asks for one.
+description: Build a story-first HTML learning page, or a series of pages, on a topic Ashish wants to learn, already knows, or explored with Claude, including how a system works end to end. Sorts his knowledge into the 4 quadrants, limits depth with a compass and parks rabbit holes. Use when he asks for notes, a learning doc or a revision page. For a video, use video-notes-creator. For a repository, use open-source-repo-explorer. Make a PDF only when he asks for one.
 ---
 
 # Learning notes
