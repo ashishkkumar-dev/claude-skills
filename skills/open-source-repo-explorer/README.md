@@ -21,8 +21,10 @@ The skill acts as a mentor. It clones the repository, reads the real code, and r
 |---|---|---|
 | 0 | TL;DR | What the project is, the stack, and how good it is for new contributors |
 | 1 | Project health | Commits, active maintainers, review and merge time, releases, CI, and a verdict |
-| 2 | Architecture map | Mermaid flowchart, directory table with owners, entry points |
-| 3 | Trace one flow | Mermaid sequence diagram and a file:line table for each step |
+| 1b | Technology primer (own page) | One tab for each key technology you may not know, taught with one real example: diagrams, depth questions, a comparison with what you know (for example a Kafka-to-NATS mapping), quick checks, and ten expert questions at the centre of the page |
+| 2 | Architecture map | Flowchart, directory table with owners, entry points |
+| 2b | Startup | Boot path from `main()`, what each command or mode starts, HTTP/RPC routes and their handlers, and the start-up parameters with their defaults |
+| 3 | Trace one flow | Sequence diagram and a file:line table for each step |
 | 4 | Module deep dives | Purpose, types, code walk, tests and gotchas for each core module |
 | 5 | Development setup | Exact commands to build, run, test, lint and format |
 | 6 | Contribution rules | CONTRIBUTING, CLA/DCO, commit format, templates, channels |
@@ -34,6 +36,8 @@ The skill acts as a mentor. It clones the repository, reads the real code, and r
 Columns: # = section number in the page; Section = section name; What it gives = the content of the section.
 
 Each claim has an evidence tag, for example [Repo: path:line] or [Issue #N]. In the page, each tag is a link. The skill writes "Not verified" when it cannot check a fact.
+
+The diagrams are written in Mermaid and rendered to SVG before publishing. The published page holds only the SVG, because runtime Mermaid is not reliable in the claude.ai artifact viewer.
 
 ## Measured results
 
