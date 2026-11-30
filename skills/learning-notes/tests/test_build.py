@@ -73,3 +73,19 @@ def test_build_stops_on_problems(tmp_path):
 def test_wrong_arguments_print_usage():
     r = run("build", "only-one-file.html")
     assert r.returncode == 2 and "python3 build.py build" in r.stderr
+
+
+def test_split_gives_back_the_body(tmp_path):
+    body = tmp_path / "body.html"
+    body.write_text(SKELETON, encoding="utf-8")
+    run("build", str(body), str(tmp_path / "page.html"))
+    r = run("split", str(tmp_path / "page.html"), str(tmp_path / "back.html"))
+    assert r.returncode == 0, r.stderr
+    assert (tmp_path / "back.html").read_text(encoding="utf-8") == SKELETON
+
+
+def test_split_rejects_a_page_not_built_here(tmp_path):
+    page = tmp_path / "page.html"
+    page.write_text("<html><body>hi</body></html>", encoding="utf-8")
+    r = run("split", str(page), str(tmp_path / "back.html"))
+    assert r.returncode == 1 and "not a page built" in r.stderr

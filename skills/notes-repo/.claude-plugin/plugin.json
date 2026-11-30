@@ -1,6 +1,6 @@
 {
   "name": "notes-repo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Keep study and analysis docs in one git repo: typed with hidden tags, filed by area, committed with a fixed message format, and archived only after you approve on a review page.",
   "author": {
     "name": "ashishkkumar-dev"

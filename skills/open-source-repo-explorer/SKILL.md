@@ -1,6 +1,6 @@
 ---
 name: "open-source-repo-explorer"
-description: "use for understanding repo, and current work"
+description: "Learn one open source repository and plan a first contribution that the maintainers accept. Gives one HTML page with project health, the technologies, an architecture map, a traced flow, live issue status and a contribution plan. Use when Ashish gives a repository URL, or asks to understand a codebase, its current work or how to contribute. To review a merge request, use mr-review-report. For notes on a general topic, use learning-notes."
 ---
 
 # Role

@@ -1,5 +1,9 @@
 # Changelog: response-formats
 
+## 0.1.1
+
+- Make: Notes: when learning-notes builds the page, it can add the cast, the real case and depth gaps. The reply says in "Changed:" what was added.
+
 ## 0.1.0
 
 First version.

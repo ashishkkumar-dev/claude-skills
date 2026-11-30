@@ -3,6 +3,7 @@
 
   python3 build.py build body.html out.html   check the body, then join it with the kit
   python3 build.py check body.html            check only
+  python3 build.py split page.html body.html  get the body back from a built page
 
 The body starts with <title>, then the page markup, then a <script> that sets window.PAGE.
 The kit is assets/style.css and assets/engine.js next to this script's folder.
@@ -107,10 +108,28 @@ def build(body):
     return head + body[title_end:] + "\n<script>" + (KIT / "engine.js").read_text(encoding="utf-8") + "</script>\n"
 
 
+def split(page):
+    """Undo build(): return the body. Raise ValueError if the page was not built by this script."""
+    start, style_end, script = page.find("<title>"), page.find("</style>\n"), page.rfind("\n<script>")
+    if min(start, style_end, script) < 0 or not start < style_end < script:
+        raise ValueError("not a page built by build.py")
+    title = page[start:page.index("</title>", start) + len("</title>")]
+    return title + page[style_end + len("</style>\n"):script]
+
+
 def main(argv):
-    if len(argv) < 2 or argv[0] not in ("build", "check") or (argv[0] == "build" and len(argv) != 3):
+    if len(argv) < 2 or argv[0] not in ("build", "check", "split") or (argv[0] in ("build", "split") and len(argv) != 3):
         print(__doc__.strip(), file=sys.stderr)
         return 2
+    if argv[0] == "split":
+        try:
+            body = split(pathlib.Path(argv[1]).read_text(encoding="utf-8"))
+        except ValueError as e:
+            print("problem:", e, file=sys.stderr)
+            return 1
+        pathlib.Path(argv[2]).write_text(body, encoding="utf-8")
+        print(f"wrote {argv[2]} ({len(body)} bytes)")
+        return 0
     body = pathlib.Path(argv[1]).read_text(encoding="utf-8")
     problems = check(body)
     for p in problems:

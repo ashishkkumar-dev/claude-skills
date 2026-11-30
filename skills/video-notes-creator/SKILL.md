@@ -1,6 +1,6 @@
 ---
 name: video-notes-creator
-description: Turn one video into visual study notes (an HTML page). Uses the speaker's own slides as figures and draws a concept diagram only where no usable slide exists.
+description: Turn one video into visual study notes (an HTML page). Uses the speaker's own slides as figures and draws a concept diagram only where no usable slide exists. Use when Ashish gives a video link or asks for notes from a talk or lecture. For notes on a topic without a video, use learning-notes.
 ---
 
 # Role

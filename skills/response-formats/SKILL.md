@@ -43,7 +43,7 @@ Walls between families that are easy to mix:
 - **Research vs Evaluate (both Investigate):** in Research, the answer is in the world. In Evaluate, the user gives the thing to judge.
 - **Explain vs Fix:** Explain is for understanding. Fix is for doing. Do not mix the two in one passage.
 - **Write vs Build (both Make):** Write is text that another person reads as the user's words. Build is a thing that the user keeps or runs.
-- **Notes vs Build (both Make):** in Notes, the user gives the content and you only structure it.
+- **Notes vs Build (both Make):** in Notes, the user gives the content and you only structure it. When the learning-notes skill builds the page, it can add the cast, the real case and depth gaps. Say in "Changed:" what you added.
 
 If a message has two intents, use the family that comes first in the list. Answer the second intent in one line, or ask if the user wants it.
 

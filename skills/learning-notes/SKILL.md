@@ -1,6 +1,6 @@
 ---
 name: learning-notes
-description: Build a story-first HTML learning page, or a series of pages, on a topic Ashish wants to learn, already knows, or explored with Claude, including how a system works end to end. Sorts his knowledge into the 4 quadrants, limits depth with a compass and parks rabbit holes. Use when he asks for notes, a learning doc or a revision page. For a video, use video-notes-creator. For a repository, use open-source-repo-explorer. Make a PDF only when he asks for one.
+description: Build a story-first HTML learning page, or a series of pages, on a topic Ashish wants to learn, already knows, or explored with Claude, including how a system works end to end. Sorts his knowledge into the 4 quadrants, limits depth with a compass and parks rabbit holes. Use when he asks for notes, a learning page or a revision page on a topic. The output is an HTML artifact, not a Claude Doc. For a video, use video-notes-creator. For a research paper, use paper-explainer. For a repository or codebase, use open-source-repo-explorer. Make a PDF only when he asks for one.
 ---
 
 # Learning notes
@@ -18,7 +18,7 @@ Part 1 decides **what** goes in the page. Part 2 decides **how** it is told. Do 
 | `assets/skeleton.html` | yes | a page body with one of each component, and comments that give the rules |
 | `assets/style.css` | **no** | tokens, light and dark themes, all component classes |
 | `assets/engine.js` | **no** | players, ladders, quizzes, the knowledge map, saved progress |
-| `scripts/build.py` | no, only run it | `check` finds broken links in a body; `build` checks, then joins the body with the kit |
+| `scripts/build.py` | no, only run it | `check` finds broken links in a body; `build` checks, then joins the body with the kit; `split` gets the body back from a built page |
 
 Columns: File = the path in this skill. Read it? = whether to open it. Purpose = what it holds.
 
@@ -38,7 +38,12 @@ The "Kit" section tells you all that you need about the CSS and the engine.
 10. **Publish** each page as an artifact. In a series, publish all pages, put the real links in the series nav, then publish again.
 11. **Reply** with a short "Changed:" list, the gaps from the expert test, and the values that you did not verify. Do not repeat the page content in chat.
 
-Keep each `body.html`. A revision edits the body and builds again.
+Keep each `body.html` in a durable place, never only in the scratchpad (a reboot clears it):
+
+- If the notes repo exists (`~/Documents/notes`), save it as `learning/<topic>/<page>.body.html`, next to the page. The notes-repo skill commits both when he says "push it to git".
+- Else save it in the working folder, and tell him the path.
+
+A revision edits the body and builds again. If a body is lost, read the published page, save it, and run `python3 scripts/build.py split page.html body.html`.
 
 ## Part 1: content
 

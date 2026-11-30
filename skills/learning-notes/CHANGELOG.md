@@ -1,5 +1,11 @@
 # Changelog: learning-notes
 
+## 0.1.1
+
+- Description: says the output is an HTML artifact, not a Claude Doc, and drops the words "a learning doc", which also matched the built-in Docs skill. Sends videos to video-notes-creator, research papers to paper-explainer, and repositories to open-source-repo-explorer.
+- Each `body.html` is saved in a durable place: next to its page in the notes repo (`learning/<topic>/<page>.body.html`), or in the working folder. Never only in the scratchpad.
+- `build.py split` gets the body back from a built page. Tested on the 4 protocol pages: the round trip gives the same body, byte for byte.
+
 ## 0.1.0
 
 First version. It replaces the flow-notes-html skill, which is removed: a flow topic is now a journey page.

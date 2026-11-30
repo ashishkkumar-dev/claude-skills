@@ -1,6 +1,6 @@
 {
   "name": "video-notes-creator",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Turn a YouTube video into visual study notes (a web page) with the speaker's real slides, timestamps, and linked resources. No video download.",
   "author": {
     "name": "ashishkkumar-dev"
