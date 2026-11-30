@@ -1,6 +1,6 @@
 {
   "name": "open-source-repo-explorer",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Learn an open source repository and make a first contribution that maintainers accept. Gives one HTML page with project health, an architecture map, a traced flow, live issue status and a contribution plan.",
   "author": {
     "name": "ashishkkumar-dev"

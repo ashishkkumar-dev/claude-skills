@@ -1,5 +1,9 @@
 # Changelog: open-source-repo-explorer
 
+## 0.3.1
+
+- Description: replaced "use for understanding repo, and current work" with what the skill does and when to use it. "Current work" also matched merge-request reviews. Sends merge-request reviews to mr-review-report and general topics to learning-notes.
+
 ## 0.3.0
 
 - New section 1b, Technology primer, on its own page (`<repo-name>-tech-primer.html`). It teaches 4 to 8 technologies from the dependency manifest with one example input taken from the project's real config:

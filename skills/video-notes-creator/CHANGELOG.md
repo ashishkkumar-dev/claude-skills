@@ -1,5 +1,9 @@
 # Changelog: video-notes-creator
 
+## 2.0.1
+
+- Description: says when to use the skill (a video link, or notes from a talk or lecture) and sends topics without a video to learning-notes.
+
 ## 2.0.0
 
 - Output: the notes are now a web page, not a PDF. `build_html.py` replaces `build_pdf.py`. The page has a contents bar, a slider for each run of figures, and a full-size view on click. The Markdown stays next to the page, so the page can be built again after an edit.

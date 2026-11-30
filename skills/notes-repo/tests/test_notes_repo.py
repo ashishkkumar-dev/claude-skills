@@ -163,3 +163,23 @@ def test_commit_message_format():
 
 def test_doc_id_is_stable_and_safe():
     assert nr.doc_id("learning/Postgres/MVCC notes.html") == "learning__postgres__mvcc-notes-html"
+
+
+def test_new_version_copied_over_a_doc_keeps_its_created_date(tmp_path):
+    repo = make_repo(tmp_path)
+    add_doc(repo, "learning/dns/dns.html", HTML, commit=False)
+    nr.tag_file(str(repo), "learning/dns/dns.html", "study", "learning/dns", today="2026-09-01")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "study(learning/dns): add dns")
+    add_doc(repo, "learning/dns/dns.html", HTML.replace("MVCC</h1>", "MVCC v2</h1>"), commit=False)  # no tags
+    tags = nr.tag_file(str(repo), "learning/dns/dns.html", "study", "learning/dns", today="2026-11-30")
+    assert tags["created"] == "2026-09-01"
+    assert tags["updated"] == "2026-11-30" and tags["review"] == "2027-02-28"
+
+
+def test_learning_notes_page_sources_are_not_docs(tmp_path):
+    repo = make_repo(tmp_path)
+    add_doc(repo, "learning/dns/dns.html", HTML, commit=False)
+    add_doc(repo, "learning/dns/dns.body.html", "<title>DNS</title>\n<div></div>\n", commit=False)
+    assert [r["path"] for r in nr.scan(str(repo))] == ["learning/dns/dns.html"]
+    assert [c["path"] for c in nr.candidates(str(repo))] == ["learning/dns/dns.html"]

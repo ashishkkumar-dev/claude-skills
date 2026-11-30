@@ -33,7 +33,7 @@ Add a new area or topic folder when a doc needs one. Use short kebab-case names.
 
 # Doc types and tags
 Each doc has exactly one type:
-- **study**: knowledge to keep. One doc for each topic. Update it in place.
+- **study**: knowledge to keep. One doc for each topic. Update it in place. A learning-notes series is one topic: each page is one study doc in the same topic folder.
 - **analysis**: answers one question at one date. Set status `decided` when he makes the decision.
 - **scratch**: drafts and raw dumps with a short life.
 
@@ -67,13 +67,13 @@ Trigger: "set up the notes repo", or workflow B finds no repo.
 
 # Workflow B: "push it to git"
 Trigger: he says "push it to git", "push this doc", or similar, about a doc in this chat or a file he names.
-1. Find the doc. It can be a file in the container, a file on his computer, or a Claude page. For a Claude page, read its HTML and save it as a file. Do not change the content of the doc, except for the tags.
+1. Find the doc. It can be a file in the container, a file on his computer, or a Claude page. For a Claude page, read its HTML and save it as a file. Do not change the content of the doc, except for the tags. A learning-notes page has a source file `<name>.body.html`. Find it too.
 2. Pick the type with the rules in "Doc types and tags". Pick the area folder from the tree. Ask one question only if you are not sure, and give your default. Example: "Postgres and DNS pages: type study, folders learning/postgres and learning/dns. OK?"
 3. Pick the path `<area>/<kebab-name>.<ext>`. If the doc is a new version of a doc in the repo, use the same path, so git keeps the history. Never make `-v2` or `-final` copies.
-4. Copy the file to that path. Run `python3 tools/notes_repo.py tag . <path> --type <type> --area <area>` in the repo. Add `--status decided` for an analysis whose decision is made.
+4. Copy the file to that path, and its `<name>.body.html` source next to it. The script does not treat a `.body.html` file as a doc. A new version keeps the created date of the committed version. Run `python3 tools/notes_repo.py tag . <path> --type <type> --area <area>` in the repo. Add `--status decided` for an analysis whose decision is made.
 5. Run `python3 tools/notes_repo.py catalog .`.
 6. Run `git status --short`. Stop if it shows a file that you did not expect, or a file that can hold a secret (`.env`, keys, tokens). Tell him.
-7. Commit only the doc, `catalog.md` and `catalog.json`. Check the message with `commit-msg`.
+7. Commit only the doc, its `.body.html` source, `catalog.md` and `catalog.json`. Check the message with `commit-msg`.
 8. Push. Then tell him: the path, the type, the commit message, and if the push worked.
 
 # Workflow C: night review (scheduled task)

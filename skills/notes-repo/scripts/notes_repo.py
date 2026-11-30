@@ -21,6 +21,7 @@ CHOICES = ("keep", "archive", "delete")
 REVIEW_DAYS = {"study": 90, "analysis": 30, "scratch": 14}
 DOC_EXT = (".html", ".htm", ".md")
 SKIP_FILES = {"README.md", "catalog.md", "CHANGELOG.md"}
+SOURCE_SUFFIX = ".body.html"   # page sources of the learning-notes skill: kept, but not docs
 ARCHIVE = "_archive"
 TAG_KEYS = ("type", "status", "area", "created", "updated", "review")
 DEFAULT_TREE = ["flaneur", "job-search", "learning", "ideas", ARCHIVE]
@@ -114,11 +115,22 @@ def tag_file(repo, rel, type_, area, status="active", review=None, today=None):
     full = _inside(repo, rel)
     text = open(full, encoding="utf-8").read()
     tags = read_tags(text, full)
+    if "created" not in tags:
+        old = _committed_tags(repo, rel, full)
+        if old.get("created"):
+            tags["created"] = old["created"]
     tags.update(type=type_, status=status, area=area.strip("/"), updated=day)
     tags.setdefault("created", day)
     tags["review"] = _check_date(review) if review else add_days(day, REVIEW_DAYS[type_])
     open(full, "w", encoding="utf-8").write(write_tags(text, full, tags))
     return tags
+
+
+def _committed_tags(repo, rel, full):
+    """Tags of the last committed version of rel. A new version copied over a doc keeps its created date."""
+    r = subprocess.run(["git", "-C", repo, "show", "HEAD:" + rel.replace(os.sep, "/")],
+                       capture_output=True, text=True)
+    return read_tags(r.stdout, full) if r.returncode == 0 else {}
 
 
 # ---------- catalog ----------
@@ -140,7 +152,8 @@ def scan(repo):
     for dirpath, dirnames, filenames in os.walk(repo):
         dirnames[:] = sorted(d for d in dirnames if not d.startswith("."))
         for f in sorted(filenames):
-            if not f.lower().endswith(DOC_EXT) or f in SKIP_FILES or f == "review.html":
+            if (not f.lower().endswith(DOC_EXT) or f in SKIP_FILES or f == "review.html"
+                    or f.lower().endswith(SOURCE_SUFFIX)):
                 continue
             full = os.path.join(dirpath, f)
             rel = os.path.relpath(full, repo).replace(os.sep, "/")
