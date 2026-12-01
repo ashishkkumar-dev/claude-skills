@@ -13,7 +13,7 @@ Agent Skills for Claude Code and claude.ai. Each skill does one job. Skills that
 | [learning-notes](skills/learning-notes) | Builds story-first HTML learning pages, or a series of them: the 4 knowledge quadrants, a depth compass that parks rabbit holes, a mystery held to the finale, and playable diagrams. | 0.1.1 |
 | [open-source-repo-explorer](skills/open-source-repo-explorer) | Helps you learn an open source repository and make a first contribution. Gives one HTML page with project health, an architecture map, a traced flow, live issue status and a contribution plan. | 0.3.1 |
 | [paper-explainer](skills/paper-explainer) | Explains one research paper: the new idea, the method as a diagram, a minimal implementation, the evidence and where it fails. | 0.1.0 |
-| [notes-repo](skills/notes-repo) | Keeps study and analysis docs in one git repo. Tags each doc with a type, files it by area, commits with a fixed message format, and archives only after you approve on a review page. | 0.1.1 |
+| [notes-repo](skills/notes-repo) | Keeps study and analysis docs in one git repo. Tags each doc with a type, files it by area, commits with a fixed message format, and archives only after you approve on a review page. | 0.1.2 |
 
 ## Install
 

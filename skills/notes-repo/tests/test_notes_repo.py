@@ -144,11 +144,11 @@ def test_load_choices_rejects_unknown_choice(tmp_path):
         pass
 
 
-def test_init_makes_tree_and_copies_script(tmp_path):
+def test_init_makes_tree_without_a_script_copy(tmp_path):
     repo = make_repo(tmp_path)
     for d in ("flaneur", "job-search", "learning", "ideas", "_archive", ".git"):
         assert (repo / d).is_dir()
-    assert (repo / "tools/notes_repo.py").read_text() == open(nr.__file__).read()
+    assert not (repo / "tools").exists()  # the script runs from the skill, never from a copy
     assert (repo / "catalog.md").exists() and (repo / "README.md").exists()
     nr.init_repo(str(repo))  # second run is safe
 
@@ -183,3 +183,23 @@ def test_learning_notes_page_sources_are_not_docs(tmp_path):
     add_doc(repo, "learning/dns/dns.body.html", "<title>DNS</title>\n<div></div>\n", commit=False)
     assert [r["path"] for r in nr.scan(str(repo))] == ["learning/dns/dns.html"]
     assert [c["path"] for c in nr.candidates(str(repo))] == ["learning/dns/dns.html"]
+
+
+def test_tags_never_go_into_a_header_element():
+    page = '<meta charset="utf-8">\n<title>T</title>\n<div class="wrap">\n<header class="panel">\n<h1>T</h1>\n</header>\n</div>\n'
+    out = nr.write_tags(page, "p.html", {"type": "study"})
+    assert out.index('name="doc-type"') < out.index("<title>")
+    assert nr.read_tags(out, "p.html") == {"type": "study"}
+
+
+def test_archive_and_delete_take_the_page_source_along(tmp_path):
+    repo = make_repo(tmp_path)
+    add_doc(repo, "learning/dns/a.html", HTML)
+    add_doc(repo, "learning/dns/a.body.html", "<title>A</title>\n")
+    add_doc(repo, "learning/dns/b.html", HTML)
+    add_doc(repo, "learning/dns/b.body.html", "<title>B</title>\n")
+    nr.apply_choices(str(repo), [{"path": "learning/dns/a.html", "choice": "archive"},
+                                 {"path": "learning/dns/b.html", "choice": "delete"}], today="2026-12-01")
+    assert (repo / "_archive/learning/dns/a.html").exists() and (repo / "_archive/learning/dns/a.body.html").exists()
+    assert not (repo / "learning/dns/a.body.html").exists()
+    assert not (repo / "learning/dns/b.html").exists() and not (repo / "learning/dns/b.body.html").exists()

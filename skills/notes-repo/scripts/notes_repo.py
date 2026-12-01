@@ -62,7 +62,7 @@ def write_tags(text, path, tags):
     if is_html(path):
         text = _META_RE.sub("", text)
         block = "".join('<meta name="doc-%s" content="%s">\n' % (k, _esc(v)) for k, v in ordered)
-        m = re.search(r"<head[^>]*>[ \t]*\n?", text, re.I)
+        m = re.search(r"<head(?:\s[^>]*)?>[ \t]*\n?", text, re.I)  # not <header>
         if m:
             return text[: m.end()] + ("" if text[m.end() - 1] == "\n" else "\n") + block + text[m.end():]
         m = re.search(r"<html[^>]*>[ \t]*\n?", text, re.I)
@@ -224,6 +224,22 @@ def load_choices(path):
     return out
 
 
+def _sources(repo, rel):
+    """The page source next to a doc (learning-notes keeps <name>.body.html), if it exists."""
+    base, ext = os.path.splitext(rel)
+    src = base + SOURCE_SUFFIX
+    return [src] if is_html(rel) and os.path.isfile(_inside(repo, src)) else []
+
+
+def _move(repo, rel, dest_rel):
+    dest = _inside(repo, dest_rel)
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    if _tracked(repo, rel):
+        _git(repo, "mv", rel, dest_rel)
+    else:
+        os.rename(_inside(repo, rel), dest)
+
+
 def apply_choices(repo, choices, today=None):
     day = today_str(today)
     done = {"keep": [], "archive": [], "delete": [], "skipped": []}
@@ -245,19 +261,15 @@ def apply_choices(repo, choices, today=None):
         elif choice == "archive":
             tags.update(status="archived", updated=day)
             open(full, "w", encoding="utf-8").write(write_tags(text, full, tags))
-            dest_rel = ARCHIVE + "/" + rel
-            dest = _inside(repo, dest_rel)
-            os.makedirs(os.path.dirname(dest), exist_ok=True)
-            if _tracked(repo, rel):
-                _git(repo, "mv", rel, dest_rel)
-            else:
-                os.rename(full, dest)
+            for r in [rel] + _sources(repo, rel):
+                _move(repo, r, ARCHIVE + "/" + r)
             done["archive"].append(rel)
         else:
-            if _tracked(repo, rel):
-                _git(repo, "rm", "-q", rel)
-            else:
-                os.remove(full)
+            for r in [rel] + _sources(repo, rel):
+                if _tracked(repo, r):
+                    _git(repo, "rm", "-q", r)
+                else:
+                    os.remove(_inside(repo, r))
             done["delete"].append(rel)
     build_catalog(repo)
     return done
@@ -287,12 +299,6 @@ def init_repo(repo, folders=None):
         p = os.path.join(repo, name)
         if not os.path.exists(p):
             open(p, "w", encoding="utf-8").write(body)
-    tools = os.path.join(repo, "tools")
-    os.makedirs(tools, exist_ok=True)
-    me = os.path.abspath(__file__)
-    dest = os.path.join(tools, "notes_repo.py")
-    if os.path.abspath(dest) != me:
-        open(dest, "w", encoding="utf-8").write(open(me, encoding="utf-8").read())
     build_catalog(repo)
     if not os.path.isdir(os.path.join(repo, ".git")):
         subprocess.run(["git", "-C", repo, "init", "-q", "-b", "main"], check=True)
