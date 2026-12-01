@@ -18,7 +18,7 @@ you stamp keep / archive / delete ──► "process the review page"
 ```
 
 - The type is stored in hidden tags: `<meta name="doc-type" ...>` in HTML, `doc-type:` front matter in Markdown.
-- `scripts/notes_repo.py` does the tag, catalog, candidates and apply steps. `init` copies the script into the notes repo as `tools/notes_repo.py`, so any session with the repo can run it.
+- `scripts/notes_repo.py` does the tag, catalog, candidates and apply steps. It runs from the skill folder. The notes repo has no copy of it, so a fix in the skill takes effect at once.
 
 ## Measured results
 
