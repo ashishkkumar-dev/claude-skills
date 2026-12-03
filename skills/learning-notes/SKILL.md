@@ -33,7 +33,7 @@ The "Kit" section tells you all that you need about the CSS and the engine.
 5. **Show the plan in chat and wait.** One line for each page: the mystery, the acts, the depth levels. Add the coverage map and the parked list. A wrong cut costs a full rebuild.
 6. **Gather and check facts.** Run real commands when you can. Label each value as measured or as an example. Write "Not verified" when you cannot check a fact.
 7. **Write the body.** Copy `assets/skeleton.html` to a work folder, fill it, and delete the parts that you do not need.
-8. **Audit.** Run the word audit and the expert-question test (see 1.4 and 1.5).
+8. **Audit.** Run the word audit, the method audit and the expert-question test (see 1.4, 1.4a and 1.5).
 9. **Build and test.** `python3 scripts/build.py build body.html page.html`. Fix every problem that it prints. Then do the "Checks before each publish".
 10. **Publish** each page as an artifact. In a series, publish all pages, put the real links in the series nav, then publish again.
 11. **Reply** with a short "Changed:" list, the gaps from the expert test, and the values that you did not verify. Do not repeat the page content in chat.
@@ -102,10 +102,20 @@ For another domain, write 3 or 4 added questions of the same kind.
 Every word in a diagram, a table and a code block must be defined in the page, or be known from the chat. Check each one before the build.
 
 - Define a term once, at first use: the plain meaning first, the name second, then an example.
-- Use at most 3 new terms in one block. Use more blocks when needed.
+- Use at most 3 new terms in one block. This is a ceiling, not a method: each term also gets 1 line on where the flow uses it. If a section needs more than 3 new terms, it is too dense: split it, or give the method terms their own part (see 1.4a).
 - Write the name next to every number. Example: "OID 16390 = accounts".
 - Every code or protocol block gets a **reading guide**: a table with one row for each line or field. Example: BEGIN, RELATION, UPDATE and COMMIT in a pgoutput dump.
 - When a sentence can clash with something that he read before, add a **"Not the same thing"** box. Example: a slot's settings are fixed, but its position moves.
+
+### 1.4a The method audit: show how, not only what
+
+A definition says what a thing is. A method term also needs how it is done.
+
+- **Method term:** a term that names a process: it takes inputs and makes an output. Examples: a signature, signature verification, a key exchange, a hash, HMAC, HKDF, a chain check, an index lookup.
+- **At its first real use, show the method:** inputs → steps → output, as a small diagram, with toy numbers that he can check by hand. Add 1 line on why it works. Example (ECDSA signature): d, z, k → R = k·G, r = x of R, s = (z + r·d) ÷ k mod n → (r, s). Then show the verification that rebuilds R.
+- **No black boxes in a flow.** Each box of a flow diagram shows its inputs, steps and output on the page, or links to the part that does. A box that only names a function fails the audit. Fail: "derive c hs, s hs". Pass: "c hs = HKDF(hs, 'c hs traffic', hash 1-2)", with HKDF explained on the same page.
+- **Same toy numbers everywhere.** The method part and the flow use the same values, so he can follow one number from the method into the flow.
+- If the method is below the compass level, still give inputs → output in 1 line, and park the steps (see 1.6). Never give only the name.
 
 ### 1.5 The expert-question test (after the build)
 
@@ -154,6 +164,15 @@ Pick one beat set for each page. Use the same beats in every act of that page.
 Columns: Device = the story shape. Use it for = the topic shape. Beats in each act = the fixed sections of each act.
 
 **A flow topic is a journey page.** Cut its acts where the owner of the data, the medium or the time changes. Example: the backend writes the WAL → the walsender reads it later → Siphon sends it to NATS. Aim for 3 or 4 acts.
+
+**Analogy map before every flow.** Each flow (a journey act, a protocol, a sequence diagram) starts with a simple everyday story, before any technical term:
+
+- One story step for each step of the flow, with the same step numbers.
+- Each story step has 3 lines: the story; "In tech terms" (story word = tech term, with the toy value and the key that protects it, for example "mix 8 = client key share 8"); and what an outsider sees, when that matters.
+- Use a step-through card (Previous and Next) or a player. Show what each side holds as the steps go on.
+- Then give the technical flow. Keep both in sync: a change in one changes the other.
+
+Example: the café waiter story on the TLS page (paint mix = key share, ID card = certificate, stamp = CertificateVerify, wax seal = Finished).
 
 ### 2.3 Kinetic diagrams
 
@@ -215,11 +234,12 @@ Engine behaviour:
 2. Serve the folder on a local port and open the page in the browser pane (a `file://` page does not run). Confirm no console errors.
 3. Press each player, each ladder, each quiz and each "I get it". Confirm the map moves.
 4. Look at each diagram in light and dark mode for clipped or overlapping text. Check a 375 px width for horizontal scroll.
-5. Confirm the word audit and the expert-question test are done.
+5. Confirm the word audit, the method audit and the expert-question test are done. For the method audit, list every box of every flow diagram, and point to its inputs, steps and output on the page.
 
 ## Change rules
 
 - Revise; do not rebuild. Change only the part that he names.
+- When he gives a diagram, a flow or a table, keep all of its content. Restyle it, but do not shorten, merge or rename its lines. Ask before you drop anything.
 - Put new content in the section where it belongs, not at the end.
 - When a new answer in chat corrects the page, fix the page in the same turn, or ask "Add this to the page?".
 - When he says "show it here first", answer in chat only.

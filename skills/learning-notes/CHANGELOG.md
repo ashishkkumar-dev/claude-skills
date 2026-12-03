@@ -1,5 +1,14 @@
 # Changelog: learning-notes
 
+## 0.2.0
+
+- New method audit (1.4a): a term that names a process (signature, key exchange, hash, HMAC, HKDF, chain check, lookup) shows inputs → steps → output with toy numbers at its first real use, plus 1 line on why it works. No black boxes in a flow: each box shows its inputs, steps and output, or links to the part that does.
+- The 3-terms-per-block rule is a ceiling, not a method: each term also says where the flow uses it, and a denser section is split.
+- Analogy map before every flow: a simple story with the same step numbers, each step mapped to its tech term ("In tech terms") and to what an outsider sees.
+- Diagrams, flows and tables that Ashish gives keep all their content: restyle, never shorten.
+- Workflow step 8 and the publish checks include the method audit.
+- Reason: the auth series hid how certificates are signed, and the TLS flow named HKDF and HMAC steps without showing them.
+
 ## 0.1.1
 
 - Description: says the output is an HTML artifact, not a Claude Doc, and drops the words "a learning doc", which also matched the built-in Docs skill. Sends videos to video-notes-creator, research papers to paper-explainer, and repositories to open-source-repo-explorer.
