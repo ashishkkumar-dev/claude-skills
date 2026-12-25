@@ -89,3 +89,31 @@ def test_split_rejects_a_page_not_built_here(tmp_path):
     page.write_text("<html><body>hi</body></html>", encoding="utf-8")
     r = run("split", str(page), str(tmp_path / "back.html"))
     assert r.returncode == 1 and "not a page built" in r.stderr
+
+
+def test_try_block_needs_folded_reasoning():
+    bad = SKELETON.replace("<details><summary>Show the reasoning</summary>", "<div>").replace("So I would ...</p></details>", "So I would ...</p></div>")
+    assert any("try block" in p for p in build.check(bad))
+
+
+def test_notes_count_boxes_but_not_a_ladder_in_a_twist():
+    # the sample act has 2 bridges, a stop, a twist (with a ladder inside) and a terms block
+    assert build.notes(SKELETON) == ['act "a1" has 5 boxes: keep 2, and write the rest as sentences']
+
+
+def test_two_boxes_are_allowed_and_a_third_is_not():
+    def act(n):
+        return ('<details id="brief"></details><section id="pic"></section><article class="scene" id="a1">'
+                + '<div class="bridge">x</div>' * n + '<div class="try"></div></article>')
+    assert build.notes(act(2)) == []
+    assert len(build.notes(act(3))) == 1
+
+
+def test_an_old_page_gets_notes_and_still_builds(tmp_path):
+    old = (SKELETON.replace(' id="brief"', "").replace('id="pic"', 'id="intro"').replace('<div class="try">', "<div>"))
+    body = tmp_path / "body.html"
+    body.write_text(old, encoding="utf-8")
+    r = run("build", str(body), str(tmp_path / "page.html"))
+    assert r.returncode == 0 and (tmp_path / "page.html").exists()
+    for text in ("no 30-second answer", "no first picture", 'act "a1" has no'):
+        assert text in r.stderr

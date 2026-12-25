@@ -5,6 +5,8 @@
   python3 build.py check body.html            check only
   python3 build.py split page.html body.html  get the body back from a built page
 
+A problem stops the build. A note is advice and does not stop it.
+
 The body starts with <title>, then the page markup, then a <script> that sets window.PAGE.
 The kit is assets/style.css and assets/engine.js next to this script's folder.
 """
@@ -13,6 +15,8 @@ import json, pathlib, re, sys
 KIT = pathlib.Path(__file__).resolve().parent.parent / "assets"
 FONTS = ("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700"
          "&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap")
+
+MAX_BOXES = 2  # callout boxes in one act
 
 
 def _ids(body):
@@ -92,8 +96,29 @@ def check(body):
             out.append(f"a terms block has {n} terms: use at most 3, and start a second block")
     for m in re.finditer(r'<div class="ladder" data-sec="([^"]+)"', body):
         if m.group(1) not in ids: out.append(f'ladder points to missing section "{m.group(1)}"')
+    for m in re.finditer(r'<div class="try"', body):
+        inner = _div_block(body, m.start())
+        if "<details" not in inner or "<summary" not in inner:
+            out.append("a try block has no folded reasoning: add <details><summary>Show the reasoning</summary>")
     markers = re.findall(r'<marker id="([^"]+)"', body)
     out += [f'marker id "{k}" is used more than once' for k in sorted(set(markers)) if markers.count(k) > 1]
+    return out
+
+
+def notes(body):
+    """Return advice that does not stop the build. Pages from before 0.3.0 can have these."""
+    out = []
+    ids = set(_ids(body))
+    if "brief" not in ids: out.append('no 30-second answer (details.brief with id "brief")')
+    if "pic" not in ids: out.append('no first picture (section with id "pic")')
+    for act, inner in re.findall(r'<article class="scene" id="(a\d+)"[^>]*>(.*?)</article>', body, re.S):
+        if '<div class="try"' not in inner:
+            out.append(f'act "{act}" has no "Try it yourself first" problem')
+        boxes = len(re.findall(r'<div class="(?:bridge|stop|twist|terms|ladder)"', inner))
+        for m in re.finditer(r'<div class="twist"', inner):  # a ladder in a twist is part of the twist
+            boxes -= _div_block(inner, m.start()).count('<div class="ladder"')
+        if boxes > MAX_BOXES:
+            out.append(f'act "{act}" has {boxes} boxes: keep {MAX_BOXES}, and write the rest as sentences')
     return out
 
 
@@ -136,6 +161,8 @@ def main(argv):
         print("problem:", p, file=sys.stderr)
     if problems:
         return 1
+    for n in notes(body):
+        print("note:", n, file=sys.stderr)
     if argv[0] == "check":
         print("ok: no problems")
         return 0

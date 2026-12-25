@@ -15,9 +15,9 @@ Deep notes were hard to read. The pages of the old flow-notes-html skill had the
 The skill has 2 parts.
 
 1. **Content** (what goes in). A compass sets the goal, "done when" and a depth level from L0 to L4 for each part. The level decides which depth questions to ask. Anything deeper is parked with a "come back when" trigger. The cast and one real case come first. A word audit, reading guides under code, and a 10-question expert test close the gaps.
-2. **Delivery** (how it is told). "Good teaching is one-fourth preparation, three-fourths theatre" (Gail Godwin). Each page holds a cold-open mystery until the finale, and the finale reframes the answer. The 4 knowledge quadrants become stage devices: your questions are the act titles, and your blind spots are plot twists. Diagrams play step by step. Each hard part has a "Still unclear" ladder: picture, analogy, worked example, exact text.
+2. **Delivery** (how it is told). "Good teaching is one-fourth preparation, three-fourths theatre" (Gail Godwin). Each page holds a cold-open mystery until the finale, and the finale reframes the answer. For revision, a folded 30-second answer sits at the top. A first picture shows the whole case before the detail. Each act ends with an open "Try it yourself first" problem and has at most 2 callout boxes. The 4 knowledge quadrants become stage devices: your questions are the act titles, and your blind spots are plot twists. Diagrams play step by step. Each hard part has a "Still unclear" ladder: picture, analogy, worked example, exact text.
 
-`scripts/build.py check` finds broken links between the page markup and its data. `build` then puts the shared style and engine around the page body.
+`scripts/build.py check` finds broken links between the page markup and its data, and prints notes on the page structure. `build` then puts the shared style and engine around the page body.
 
 ## Measured results
 
