@@ -29,12 +29,12 @@ The "Kit" section tells you all that you need about the CSS and the engine.
 1. **Compass.** Write the goal, "done when" and the depth level for each part (see 1.1). Ask Ashish only for what you cannot infer.
 2. **Cast and real case.** List the cast and pick one real case (see 1.2).
 3. **Coverage map.** Run the depth questions up to the compass level, then compare with 2 or 3 canonical sources (see 1.3).
-4. **Shape.** Choose one page or a series (see 2.5), the device and the beat set of each page (see 2.2), and the mystery of each page.
+4. **Shape.** Choose one page or a series (see 2.5), the device and the beat set of each page (see 2.2), the mystery of each page, and its first picture (see 2.2a).
 5. **Show the plan in chat and wait.** One line for each page: the mystery, the acts, the depth levels. Add the coverage map and the parked list. A wrong cut costs a full rebuild.
 6. **Gather and check facts.** Run real commands when you can. Label each value as measured or as an example. Write "Not verified" when you cannot check a fact.
 7. **Write the body.** Copy `assets/skeleton.html` to a work folder, fill it, and delete the parts that you do not need.
-8. **Audit.** Run the word audit, the method audit and the expert-question test (see 1.4, 1.4a and 1.5).
-9. **Build and test.** `python3 scripts/build.py build body.html page.html`. Fix every problem that it prints. Then do the "Checks before each publish".
+8. **Audit.** Run the word audit, the method audit, the expert-question test and the box count (see 1.4, 1.4a, 1.5 and 2.4b).
+9. **Build and test.** `python3 scripts/build.py build body.html page.html`. Fix every problem that it prints. Read each note: fix it, or have a reason not to. Then do the "Checks before each publish".
 10. **Publish** each page as an artifact. In a series, publish all pages, put the real links in the series nav, then publish again.
 11. **Reply** with a short "Changed:" list, the gaps from the expert test, and the values that you did not verify. Do not repeat the page content in chat.
 
@@ -49,11 +49,12 @@ A revision edits the body and builds again. If a body is lost, read the publishe
 
 ### 1.1 Compass and depth levels
 
-The compass sits at the top of each page:
+The compass sits at the top of each page. Keep it short: 1 or 2 lines for each item.
 
 - **Goal:** why he learns this, in his words. Example: "make a contribution to Siphon".
 - **Done when:** 2 or 3 things that he can do, not "understand". Example: "I can say why the slot lag grows when the producer is down."
-- **Depth needed:** a level for each part.
+- **Depth needed:** a level for each part, with its meaning in 2 to 4 words. Example: "WAL: L2, structure and cost".
+- **Not covered here:** 1 line with the topics that he can expect but will not find. Link each one to its page or to the parked table.
 
 | Level | Ask these depth questions |
 |---|---|
@@ -129,6 +130,7 @@ When Ashish asks for a "deep review", start a separate agent that did not write 
 ### 1.6 Parking rabbit holes
 
 - In the page, a **rabbit-hole stop** box marks the place where curiosity pulls past the compass. It names the change test.
+- At the top, the "Not covered here" line of the compass names the main parked topics.
 - At the end, the **parked table** lists each topic with its hops (steps away from the goal) and a "come back when" trigger. Example: "Certificate chains · 2 · a client rejects your certificate".
 
 ## Part 2: delivery
@@ -144,14 +146,16 @@ When Ashish asks for a "deep review", start a separate agent that did not write 
 
 Columns: Quadrant = the knowledge type. On the page = the device that shows it.
 
-The knowledge map at the top shows all 4. "I get it" at the end of each act moves its chips to known knowns. Progress is saved in the browser.
+The knowledge map comes after the first picture, before the cast and the acts. It shows all 4. "I get it" at the end of each act moves its chips to known knowns. Progress is saved in the browser.
 
 ### 2.2 The arc of one page
 
-1. **Cold open.** A real person, real names, one odd fact, and one question. Example: "The server needed 2 ms. Why did the rider wait 342 ms?" Add a "Jump to the answer" link for revision.
-2. **Acts.** Each act opens with its answer in 2 or 3 sentences, then the beats. The acts do not answer the cold-open question.
-3. **Finale.** "Guess first", a playable picture, the answer, then the **reframe**: the new meaning. Example: "Bytes are cheap. Round trips are expensive." Then Know it, Feel it, Do it (John Frame's 3 views), and one check.
-4. **Curtain call.** The parked table, a 2-minute revision quiz with a score, and the Director's notes.
+1. **Playbill.** The title, the short compass and the folded 30-second answer (see 2.2a). Nothing else goes before the cold open.
+2. **Cold open.** A real person, real names, one odd fact, and one question. Example: "The server needed 2 ms. Why did the rider wait 342 ms?" Add a "Jump to the answer" link for revision.
+3. **First picture.** One playable picture of the whole real case (see 2.2a). Then the knowledge map.
+4. **Acts.** Each act opens with its answer in 2 or 3 sentences, then the beats, then a "Try it yourself first" problem (see 2.4a). The acts do not answer the cold-open question.
+5. **Finale.** "Guess first", a playable picture, the answer, then the **reframe**: the new meaning. Example: "Bytes are cheap. Round trips are expensive." Then Know it, Feel it, Do it (John Frame's 3 views), and one check.
+6. **Curtain call.** The parked table, a 2-minute revision quiz with a score, and the Director's notes.
 
 Pick one beat set for each page. Use the same beats in every act of that page.
 
@@ -174,6 +178,22 @@ Columns: Device = the story shape. Use it for = the topic shape. Beats in each a
 
 Example: the café waiter story on the TLS page (paint mix = key share, ID card = certificate, stamp = CertificateVerify, wax seal = Finished).
 
+### 2.2a The 30-second answer and the first picture
+
+**The 30-second answer** (`details.brief`) is the whole topic as he would say it in an interview.
+
+- Write it in the first person, 80 to 130 words, in the order that he would speak.
+- Use only terms that the page defines.
+- Keep it folded, with the label "Spoiler". It gives away the finale, so a first-time reader can skip it.
+- In a series, each page has its own 30-second answer.
+
+**The first picture** (`section#pic`) shows the real case from start to end before the technical detail.
+
+- Use 3 to 6 steps, a play button and plain words. Use no new term, or define it in the caption.
+- Show what happens, not why. If the picture answers the cold-open question, remove that step.
+- End with 1 or 2 sentences that name the parts that the acts explain.
+- The analogy map (see 2.2) still comes before each technical flow. The first picture shows the real case; the analogy map shows a daily-life story.
+
 ### 2.3 Kinetic diagrams
 
 - Every flow, branch or hierarchy is a diagram. A table is only for values to look up, and it has a "Columns:" line.
@@ -189,6 +209,27 @@ Ashish loses attention when a hard paragraph comes back again and again. So:
 - **Intermission** after a hard act: a `section.interval` with 1 line on what he has now. Every act ends with a link back to the map.
 - Short text: 1 or 2 lines when that is enough. Tag each act with its depth and minutes, and "Hard" when it is hard.
 - ASD-STE100: max 20 words in an instruction, max 25 in a description, one idea per sentence, active voice. No em dashes. No Hindi phrases.
+
+### 2.4a Try it yourself first
+
+Each act ends with one open problem (`div.try`). Skip it only in an act where every part is L0 or L1.
+
+- Ask for an estimate, a design choice or a diagnosis. Do not ask for a definition, and do not give options.
+- Use the values of the real case, and give every number that he needs.
+- Fold the reasoning under "Show the reasoning". Write it as he would say it aloud: the steps, the arithmetic, the result, then what the result changes.
+- Example: "400 servers have 3 disks each. A disk lasts about 30 years. How often does a disk die?" Reasoning: 1,200 disks ÷ about 11,000 days = 1 disk each 9 days, so automate the replacement.
+- Check the arithmetic by running it.
+
+Use a multiple-choice quiz in an act only when the wrong options show real wrong beliefs. The finale and the revision quiz stay multiple choice.
+
+### 2.4b The box limit
+
+Too many coloured boxes make a page hard to read. Use **at most 2 boxes in each act**, with prose between them.
+
+- These count as boxes: `.bridge`, `.stop`, `.twist`, `.terms`, and a `.ladder` outside a twist. A ladder inside a twist is part of the twist.
+- These do not count: the answer, the beats, diagrams, tables, the analogy map, `.try` and `.quiz`.
+- When an act needs more, keep the 2 boxes that he needs most. Write the others as normal sentences in the beat where they belong. A definition or a "Not the same thing" line works well in prose.
+- Never drop content to meet the limit. If the act is still too dense, split it.
 
 ### 2.5 Size, series and umbrella topics
 
@@ -209,10 +250,13 @@ Ashish loses attention when a hard paragraph comes back again and again. So:
 
 | Part | Markup |
 |---|---|
-| Playbill | `header.panel`: `.lbl`, `nav.series`, `h1`, `.compass dl`, the map (`#m-kk #m-ku #m-uk #m-uu`, `#reset`) |
+| Playbill | `header.panel`: `.lbl`, `nav.series`, `h1`, `.compass dl`, `details.brief#brief` |
 | Cold open | `section.stage#cold`, `.night` rows, `.bigq`, a link to `#fin` |
 | Previously | `section.interval#prev` |
-| Act | `article.scene#aN`: `.acthead` (`.when`, `h2`), `.tags`, `.answer`, `.beat.b-demand / b-fix / b-real / b-crack`, `.twist`, `.ladder`, `.bridge`, `.stop`, `.terms`, `.quiz`, `footer .got` |
+| First picture | `section.panel#pic`: a player, then 1 or 2 sentences |
+| Knowledge map | `section.panel#map`: `#m-kk #m-ku #m-uk #m-uu`, `#reset` |
+| Cast | `article.scene#cast`: first page of a topic, or the map page of a series |
+| Act | `article.scene#aN`: `.acthead` (`.when`, `h2`), `.tags`, `.answer`, `.beat.b-demand / b-fix / b-real / b-crack`, `.twist`, `.ladder`, `.bridge`, `.stop`, `.terms`, `.try`, `.quiz`, `footer .got` |
 | Finale | `article.scene#fin`: `.quiz.predict`, `.answer`, `.reframe`, `.three` (`.k .f .d`) |
 | Curtain call | `#journey` (optional), `#parked`, `#rev` (`#ladder-list`, quizzes `r1`…, `#score`), `#director` (`table.coverage`) |
 
@@ -223,16 +267,19 @@ Engine behaviour:
 - **Player:** `<button id="play-x" data-play="svgId" [data-attr="data-t"] [data-glow] [data-ms="2200"]>` and `<span id="play-x-msg">`. The svg groups have `data-w="0"`, `"1"` … (or the `data-attr` that you name). `PAGE.players['play-x']` has one caption for each step.
 - **Ladder:** `.ladder[data-sec]` with an empty `.rungs`, then `.rung[data-name]` blocks (all but the first `hidden`), then `.next-rung`.
 - **Quiz:** `.quiz[data-q]` with `.opts` buttons, exactly one `data-ok`, and a `.reveal`. Ids `r1`, `r2` … count in `#score`.
+- **Folded blocks:** `details.brief` and the `details` in `.try` need no script. The engine opens them for a print.
 - **Map:** `window.PAGE = {kk: [text], ch: [[sectionId, 'ku' | 'uu', text]], uk: [[sectionId, text]], players: {...}}`. A `.got[data-sec]` button moves that section's chips to known knowns.
 - SVG classes: boxes `bx` with `k-kk k-uk k-uu k-ac k-gr`, `note`; text `tt` (title), `tx` (detail), `zl` (zone label), `c-kk c-uu c-ac` (text colour); lines `ln`, `ln d` (dashed), arrow heads `ah`; a zone `zone`.
 
-`build.py check` reports: duplicate ids and marker ids, map chips and buttons that point to missing sections, players without an svg, a caption span or the right number of captions, quizzes without one `data-ok` and a `.reveal`, terms blocks with more than 3 terms, and em dashes.
+`build.py check` reports: duplicate ids and marker ids, map chips and buttons that point to missing sections, players without an svg, a caption span or the right number of captions, quizzes without one `data-ok` and a `.reveal`, terms blocks with more than 3 terms, `.try` blocks without folded reasoning, and em dashes. A problem stops the build.
+
+It also prints notes, which do not stop the build: no `#brief`, no `#pic`, an act without a `.try`, and an act with more than 2 boxes. A page from before 0.3.0 prints these notes and still builds. Do not restructure an old page for them unless he asks.
 
 ## Checks before each publish
 
 1. `build.py build` prints no problems.
 2. Serve the folder on a local port and open the page in the browser pane (a `file://` page does not run). Confirm no console errors.
-3. Press each player, each ladder, each quiz and each "I get it". Confirm the map moves.
+3. Press each player, each ladder, each quiz, each folded block and each "I get it". Confirm the map moves.
 4. Look at each diagram in light and dark mode for clipped or overlapping text. Check a 375 px width for horizontal scroll.
 5. Confirm the word audit, the method audit and the expert-question test are done. For the method audit, list every box of every flow diagram, and point to its inputs, steps and output on the page.
 
@@ -248,4 +295,4 @@ Engine behaviour:
 ## Output
 
 - One artifact for each page. Keep revising the same artifact.
-- Make a PDF only when he asks. Print the page to PDF; the ladders show their first rung.
+- Make a PDF only when he asks. Print the page to PDF; the ladders show their first rung, and the folded blocks open.

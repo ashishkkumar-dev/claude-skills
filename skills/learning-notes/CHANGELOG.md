@@ -1,5 +1,16 @@
 # Changelog: learning-notes
 
+## 0.3.0
+
+- 30-second answer: the whole topic in the first person, folded at the top with a "Spoiler" label, so the mystery still works.
+- First picture: one playable picture of the real case, directly after the cold open and before the technical detail.
+- "Try it yourself first": each act ends with an open problem and folded, spoken reasoning. A quiz in an act is now optional.
+- Lighter start: a shorter compass with a "Not covered here" line. The knowledge map moves below the first picture.
+- Box limit: at most 2 callout boxes in each act. The other content becomes prose; nothing is dropped.
+- `build.py` reports a try block without folded reasoning as a problem. It prints notes for a missing 30-second answer, first picture or try problem, and for too many boxes. Notes do not stop a build, so older pages still build.
+- A print opens the folded blocks.
+- Reason: a comparison with the reliability lesson on engineering-atlas.in, which was easier to read and to revise from.
+
 ## 0.2.0
 
 - New method audit (1.4a): a term that names a process (signature, key exchange, hash, HMAC, HKDF, chain check, lookup) shows inputs → steps → output with toy numbers at its first real use, plus 1 line on why it works. No black boxes in a flow: each box shows its inputs, steps and output, or links to the part that does.
