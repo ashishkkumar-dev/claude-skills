@@ -1,5 +1,13 @@
 # Changelog: learning-notes
 
+## 0.4.0
+
+- Goes back to 0.2.0 and keeps only one part of 0.3.0: the folded 30-second answer at the top.
+- Removed: the first picture, the "Try it yourself first" problems, the "Not covered here" line, the box limit, and the move of the knowledge map.
+- "New terms" blocks have no box limit again. When a block needs more than 3 terms, add another block.
+- `build.py` prints one note, for a missing 30-second answer.
+- Reason: pages built with 0.3.0 had no "New terms" blocks, and a first-time reader could not follow them.
+
 ## 0.3.0
 
 - 30-second answer: the whole topic in the first person, folded at the top with a "Spoiler" label, so the mystery still works.

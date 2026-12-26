@@ -50,9 +50,8 @@
       b.setAttribute('aria-pressed',on);b.textContent=on?'✓ Learned (press to undo)':'I get it';var el=document.getElementById(s);if(el)el.classList.toggle('done',on)})}
   document.querySelectorAll('.got').forEach(function(b){b.onclick=function(){var s=b.getAttribute('data-sec');if(state.got[s])delete state.got[s];else state.got[s]=1;save();renderMap()}});
   var rs=document.getElementById('reset');if(rs)rs.onclick=function(){state.got={};state.ladder={};save();renderMap();renderLadder()};
-  /* print: open the folded blocks, then close them again */
-  var shut=[];
-  addEventListener('beforeprint',function(){shut=[].slice.call(document.querySelectorAll('details:not([open])'));shut.forEach(function(d){d.open=true})});
-  addEventListener('afterprint',function(){shut.forEach(function(d){d.open=false});shut=[]});
+  /* print: open the 30-second answer, then close it again */
+  var br=document.getElementById('brief'),shut=false;
+  if(br){addEventListener('beforeprint',function(){shut=!br.open;br.open=true});addEventListener('afterprint',function(){if(shut)br.open=false})}
   renderMap();renderLadder();
 })();
