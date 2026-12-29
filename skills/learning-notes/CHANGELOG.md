@@ -1,5 +1,13 @@
 # Changelog: learning-notes
 
+## 0.4.1
+
+- `SKILL.md` is 20% smaller (19.1 KB to 15.2 KB). No page rule is removed.
+- "Kit" keeps only what `assets/skeleton.html` does not show. The markup table and the list of build checks are gone: the skeleton shows the markup, and `build.py` prints its own problems.
+- Workflow steps point to their section and do not repeat it. Three lookup tables are now lists, and the "Columns:" lines are gone from `SKILL.md`. Pages still need them.
+- The "Output" section is now part of "Change rules".
+- No change to `build.py`, the engine, the style or the skeleton.
+
 ## 0.4.0
 
 - Goes back to 0.2.0 and keeps only one part of 0.3.0: the folded 30-second answer at the top.
